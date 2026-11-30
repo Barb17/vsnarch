@@ -164,13 +164,16 @@ button.glass-pill {
 .hover-pill {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
   background: rgba(247, 247, 247, 0.80); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-  padding: 8px 16px; border-radius: 50px; white-space: nowrap; opacity: 0; transition: opacity 0.3s ease; z-index: 2;
+  padding: 8px 16px; border-radius: 50px;
+  max-width: calc(100% - 20px);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; transition: opacity 0.3s ease; z-index: 2;
   pointer-events: none;
-  display: inline-flex; align-items: center; gap: 6px;
 }
-.hover-pill-meta { color: rgba(0, 0, 0, 0.45); }
-.project-card:hover .card-bg { transform: scale(1.06); }
-.project-card:hover .hover-pill { opacity: 1; }
+.project-card:hover .card-bg,
+.project-card:active .card-bg { transform: scale(1.06); }
+.project-card:hover .hover-pill,
+.project-card:active .hover-pill { opacity: 1; }
 
 /* VISTA INDEX A TUTTA PAGINA (PUNTO F) */
 .archive-index-view {
@@ -320,12 +323,6 @@ button.glass-pill {
    8. MOBILE RESPONSIVE & TOUCH DEVICES
 ========================================================= */
 @media (hover: none) {
-  .project-grid .hover-pill {
-    opacity: 1;
-    top: auto;
-    bottom: 16px;
-    transform: translateX(-50%);
-  }
   .index-hover-preview {
     display: none !important;
   }
@@ -354,7 +351,13 @@ button.glass-pill {
       "seqnav seqnav";
     margin-top: 25vh;
   }
-  .sticky-mobile { top: 56px; } 
+  .sticky-mobile { top: 56px; }
+  .title-pill, .back-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 14px;
+  } 
   .info-box { padding: 20px; gap: 24px; position: static; }
   .detail-images-grid { grid-template-columns: repeat(2, 1fr); }
   .project-seq-nav { grid-template-columns: 1fr; }

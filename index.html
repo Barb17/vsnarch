@@ -297,11 +297,7 @@
                onclick="openProject('${p.id}')"
                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject('${p.id}');}">
             <img class="card-bg" src="${p.cover}" alt="${p.title}" decoding="async">
-            <div class="hover-pill">
-              <span class="hover-pill-meta">${p.num}</span>
-              <span>${p.title}</span>
-              <span class="hover-pill-meta">(${p.sortYear})</span>
-            </div>
+            <div class="hover-pill">${p.title}</div>
           </div>
         `;
       });
@@ -354,7 +350,7 @@
 
         detailsHtml += `
           <section class="project-detail" id="${p.id}" aria-label="${p.title}">
-            <div class="pill glass-pill detail-pill sticky-mobile title-pill" style="grid-area: title;">${p.num} — ${p.title}</div>
+            <div class="pill glass-pill detail-pill sticky-mobile title-pill" style="grid-area: title;">${p.title}</div>
             <button type="button" class="pill glass-pill detail-pill sticky-mobile back-btn" style="grid-area: back;" onclick="closeProject()">
               <span class="arrow-left">◀</span> Back to Overview
             </button>
