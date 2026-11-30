@@ -368,9 +368,65 @@
     ]
   },
   {
-    "id": "project-4",
+    "id": "project-5",
+    "slug": "yeezy-flagship-droam-1",
+    "num": "05",
+    "sortYear": 2026,
+    "menuYear": "2026",
+    "title": "Yeezy Flagship Droam 1",
+    "menuArchitect": "Bianca Censori et al.",
+    "menuLocation": "Los Angeles, USA",
+    "cover": "images/Yeezy Flagship Droam 1/YeezyFlagshipDroam11.webp",
+    "info": {
+      "client": "YEEZY",
+      "location": "Los Angeles, CA",
+      "coordinates": "34°04'34\"N 118°18'10\"W",
+      "mapUrl": "https://www.google.com/maps?q=34.076194,-118.302785&t=k&z=18",
+      "typology": "Flagship / Exhibition Space",
+      "material": "Seamless White Plaster & Sculpted Shell",
+      "year": "2026",
+      "scale": "Interior Pavilion (4317 Beverly Blvd)",
+      "status": "Built"
+    },
+    "description": "Conceived for the Yeezy Season 01 presentation at 4317 Beverly Boulevard, DROAM 1 is a monolithic, cave-like interior environment defined by continuous white curved surfaces, arched openings, and a central sculptural mound illuminated by an overhead oculus.",
+    "architectHtml": "Bianca Censori, Jack Skolnick,<br>Gregory De Peña, ALLWAHN,<br>Design Opera",
+    "media": [
+      {
+        "type": "image",
+        "src": "images/Yeezy Flagship Droam 1/YeezyFlagshipDroam11.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Yeezy Flagship Droam 1/YeezyFlagshipDroam12.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Yeezy Flagship Droam 1/YeezyFlagshipDroam13.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Yeezy Flagship Droam 1/YeezyFlagshipDroam14.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Yeezy Flagship Droam 1/YeezyFlagshipDroam15.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Yeezy Flagship Droam 1/YeezyFlagshipDroam16.webp",
+        "layout": "horizontal"
+      }
+    ]
+  },
+  {
+    "id": "project-5",
     "slug": "hyvinkaa-church",
-    "num": "04",
+    "num": "05",
     "sortYear": 1961,
     "menuYear": "1961",
     "title": "Hyvinkää Church",
