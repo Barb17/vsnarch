@@ -369,9 +369,9 @@ window.VSN_PROJECTS = [
     ]
   },
   {
-    "id": "project-5",
+    "id": "project-4",
     "slug": "yeezy-flagship-droam-1",
-    "num": "05",
+    "num": "04",
     "sortYear": 2026,
     "menuYear": "2026",
     "title": "Yeezy Flagship Droam 1",
