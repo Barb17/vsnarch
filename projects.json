@@ -1,0 +1,531 @@
+[
+  {
+    "id": "project-1",
+    "slug": "roden-crater",
+    "num": "01",
+    "sortYear": 1977,
+    "menuYear": "1977-",
+    "title": "Roden Crater",
+    "menuArchitect": "James Turrell",
+    "menuLocation": "Arizona, USA",
+    "cover": "images/Roden Crater/RodenCrater1.webp",
+    "info": {
+      "client": "Skystone Foundation",
+      "location": "Painted Desert, AZ",
+      "coordinates": "35°25'31\"N 111°34'25\"W",
+      "mapUrl": "https://www.google.com/maps?q=35.425278,-111.573611&t=k&z=16",
+      "typology": "Land Art Observatory",
+      "material": "Volcanic Cinder, Concrete, Stone",
+      "year": "1977 — Ongoing",
+      "scale": "400,000 m² (Volcanic Cone)",
+      "status": "Under Construction"
+    },
+    "description": "Located in the Painted Desert region of Northern Arizona, Roden Crater is a monumental land art project created within a volcanic cinder cone. It serves as a naked-eye observatory designed specifically to capture and isolate celestial light phenomena.",
+    "architectHtml": "James Turrell",
+    "media": [
+      {
+        "type": "video",
+        "src": "images/Roden Crater/RodenCrater1.mp4",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater1.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater2.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater13.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater3.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater4.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater14.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater5.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater6.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater15.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater7.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater8.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater16.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater9.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater10.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater17.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater11.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater12.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater18.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater19.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater20.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater21.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater22.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater23.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater24.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater25.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater26.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater27.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater28.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater29.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater30.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater31.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater32.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater33.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater34.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Roden Crater/RodenCrater35.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "video",
+        "src": "images/Roden Crater/RodenCrater2.mp4",
+        "layout": "horizontal"
+      }
+    ]
+  },
+  {
+    "id": "project-2",
+    "slug": "cbr-building",
+    "num": "02",
+    "sortYear": 1970,
+    "menuYear": "1970",
+    "title": "CBR Building",
+    "menuArchitect": "C. Brodzki & M. Lambrichs",
+    "menuLocation": "Brussels, BE",
+    "cover": "images/CBR Building/CBR1.webp",
+    "info": {
+      "client": "CBR Cement",
+      "location": "Brussels, BE",
+      "coordinates": "50°47'44\"N 04°24'57\"E",
+      "mapUrl": "https://www.google.com/maps?q=50.795556,4.415833&t=k&z=18",
+      "typology": "Office HQ",
+      "material": "Prefabricated White Concrete",
+      "year": "1970",
+      "scale": "16,500 m² (9 Floors)",
+      "status": "Built"
+    },
+    "description": "A masterpiece of functionalist architecture featuring a prefabricated concrete façade with distinctive oval windows, representing a radical shift in European office building design.",
+    "architectHtml": "Constantin Brodzki<br>& Marcel Lambrichs",
+    "media": [
+      {
+        "type": "image",
+        "src": "images/CBR Building/CBR1.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/CBR Building/CBR2.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/CBR Building/CBR3.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/CBR Building/CBR4.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/CBR Building/CBR5.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/CBR Building/CBR6.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/CBR Building/CBR7.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/CBR Building/CBR8.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/CBR Building/CBR9.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/CBR Building/CBR10.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/CBR Building/CBR11.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/CBR Building/CBR12.webp",
+        "layout": "horizontal"
+      }
+    ]
+  },
+  {
+    "id": "project-3",
+    "slug": "kaedi-hospital",
+    "num": "03",
+    "sortYear": 1992,
+    "menuYear": "1992",
+    "title": "Kaedi Hospital",
+    "menuArchitect": "Fabrizio Carola",
+    "menuLocation": "Kaédi, MR",
+    "cover": "images/Kaedi Hospital/Kaedi1.webp",
+    "info": {
+      "client": "Ministry of Health",
+      "location": "Kaédi, MR",
+      "coordinates": "16°09'02\"N 13°30'20\"W",
+      "mapUrl": "https://www.google.com/maps?q=16.150556,-13.505556&t=k&z=18",
+      "typology": "Healthcare",
+      "material": "Locally Fired Brick Domes",
+      "year": "1992",
+      "scale": "4,200 m² (120 Beds)",
+      "status": "Built"
+    },
+    "description": "An innovative healthcare facility constructed using locally fired brick domes and arches, offering a sustainable, low-cost, and climate-responsive architectural solution.",
+    "architectHtml": "Fabrizio Carola",
+    "media": [
+      {
+        "type": "image",
+        "src": "images/Kaedi Hospital/Kaedi1.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Kaedi Hospital/Kaedi2.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Kaedi Hospital/Kaedi3.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Kaedi Hospital/Kaedi4.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Kaedi Hospital/Kaedi5.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Kaedi Hospital/Kaedi7.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Kaedi Hospital/Kaedi8.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Kaedi Hospital/Kaedi9.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Kaedi Hospital/Kaedi10.webp",
+        "layout": "horizontal"
+      }
+    ]
+  },
+  {
+    "id": "project-4",
+    "slug": "hyvinkaa-church",
+    "num": "04",
+    "sortYear": 1961,
+    "menuYear": "1961",
+    "title": "Hyvinkää Church",
+    "menuArchitect": "Aarno Ruusuvuori",
+    "menuLocation": "Hyvinkää, FI",
+    "cover": "images/Hyvinkaa Church/Hyvinkaa1.webp",
+    "info": {
+      "client": "Hyvinkää Parish",
+      "location": "Hyvinkää, FI",
+      "coordinates": "60°38'01\"N 24°51'45\"E",
+      "mapUrl": "https://www.google.com/maps?q=60.633611,24.862500&t=k&z=18",
+      "typology": "Religious Architecture",
+      "material": "Reinforced Concrete",
+      "year": "1961",
+      "scale": "1,780 m² (H 32 m)",
+      "status": "Built"
+    },
+    "description": "A striking example of Finnish modernist architecture, characterized by its distinctive pyramidal concrete structure and a minimalist, light-filled interior that radically redefines sacred spaces.",
+    "architectHtml": "Aarno Ruusuvuori",
+    "media": [
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa1.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa2.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa3.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa4.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa5.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa6.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa7.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa8.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa9.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa10.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa11.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa12.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa13.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa14.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa15.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa16.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa17.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa18.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa19.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa20.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa21.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa22.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa23.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa24.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa25.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa26.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Hyvinkaa Church/Hyvinkaa27.webp",
+        "layout": "horizontal"
+      }
+    ]
+  }
+]

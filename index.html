@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VSN | Architecture Archive</title>
+  <meta name="description" content="Visual digital archive of significant built works. Documentary record of architecture as constructed artifact — objective, unmediated, and without curatorial thesis.">
+  <link rel="canonical" href="https://vsnarch.com/">
+  <meta property="og:title" content="VSN | Architecture Archive">
+  <meta property="og:description" content="Visual digital archive of significant built works. Documentary record of architecture as constructed artifact.">
+  <meta property="og:url" content="https://vsnarch.com/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER GLOBALE -->
+  <header class="top-bar">
+    <div class="pill glass-pill large-pill" role="button" tabindex="0" onclick="closeProject()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();closeProject();}" title="Back to Overview">
+      <span class="vsn-logo">
+        <svg class="vsn-star" viewBox="18 18 114 114" aria-hidden="true">
+          <path d="M 75,18 C 75,58 92,75 132,75 C 92,75 75,92 75,132 C 75,92 58,75 18,75 C 58,75 75,58 75,18 Z" fill="currentColor"/>
+        </svg>
+        <span>VSN</span>
+      </span>
+      <span class="vsn-desc">Visual archive of architecture</span>
+    </div>
+  </header>
+  
+  <div class="sticky-area">
+    
+    <!-- MENU GLOBALE STICKY -->
+    <nav class="small-pills-container" id="global-nav" aria-label="Main navigation">
+      <button type="button" class="pill glass-pill small-pill toggle-btn" id="project-btn" aria-expanded="false" aria-controls="project-menu">
+        <span>Projects</span>
+        <span class="arrow">▼</span>
+      </button>
+      <button type="button" class="pill glass-pill small-pill toggle-btn" id="about-btn" aria-expanded="false" aria-controls="about-menu">
+        <span>About</span>
+        <span class="arrow">▼</span>
+      </button>
+
+      <!-- MENU A TENDINA PROGETTI (Generato e ordinabile da JS) -->
+      <div class="dropdown-menu" id="project-menu" role="menu"></div>
+      
+      <!-- MENU A TENDINA ABOUT -->
+      <div class="dropdown-menu" id="about-menu">
+        <div class="about-section">
+          <h4 class="about-heading">INFORMATION</h4>
+          <p class="about-text">Visual digital archive of significant built works. Documentary record of architecture as constructed artifact — objective, unmediated, and without curatorial thesis.</p>
+        </div>
+        <div class="about-section">
+          <h4 class="about-heading">CONTACT</h4>
+          <ul class="about-list">
+            <li><a href="mailto:vsn.architecture@gmail.com">Mail</a></li>
+            <li><a href="https://www.instagram.com/vsn.arch" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    
+    <!-- CONTENITORE PRINCIPALE -->
+    <main id="app-main">
+      <!-- ================= VISTA 1: OVERVIEW (GRID & INDEX) ================= -->
+      <section id="view-overview" aria-label="Projects overview">
+        <div class="overview-controls">
+          <div class="pill glass-pill view-mode-pill" aria-label="View mode switch">
+            <span class="view-mode-btn active" id="btn-view-grid" role="button" tabindex="0" onclick="setOverviewMode('grid')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setOverviewMode('grid');}">Grid</span>
+            <span class="view-mode-sep">/</span>
+            <span class="view-mode-btn" id="btn-view-index" role="button" tabindex="0" onclick="setOverviewMode('index')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setOverviewMode('index');}">Index</span>
+          </div>
+        </div>
+
+        <!-- Griglia fotografica -->
+        <div class="project-grid" id="overview-grid"></div>
+
+        <!-- Indice tabellare da archivio -->
+        <div class="archive-index-view" id="overview-index"></div>
+      </section>
+
+      <!-- Anteprima flottante per l'hover sulla vista Index -->
+      <div class="index-hover-preview" id="index-hover-preview" aria-hidden="true">
+        <img id="index-hover-img" src="" alt="">
+      </div>
+
+      <!-- ================= VISTE DETTAGLIO PROGETTI ================= -->
+      <div id="projects-detail-container"></div>
+    </main>
+
+    <!-- ================= FOOTER GLOBALE ================= -->
+    <footer class="footer-container">
+      <div class="footer-large-wrap">
+        <div class="pill glass-pill copyright-pill">
+          <span>© 2026 VSN. All rights reserved.</span>
+        </div>
+      </div>
+      <div class="footer-small-wrap">
+        <a href="mailto:vsn.architecture@gmail.com" class="pill glass-pill small-pill footer-link">
+          <span class="text-default">Email</span>
+          <span class="text-hover">vsn.architecture@gmail.com</span>
+          <span class="arrow-right">▶</span>
+        </a>
+        <a href="https://www.instagram.com/vsn.arch" target="_blank" rel="noopener noreferrer" class="pill glass-pill small-pill footer-link">
+          <span class="text-default">Instagram</span>
+          <span class="text-hover">@vsn.arch</span>
+          <span class="arrow-right">▶</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ================= LIGHTBOX GLOBALE ================= -->
+  <div id="lightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Image viewer" onclick="closeLightbox()">
+    <div class="pill glass-pill lightbox-counter" id="lightbox-counter">01 / 01</div>
+    <button type="button" class="pill glass-pill lightbox-close" onclick="event.stopPropagation(); closeLightbox()">
+      <span style="font-size: 11px;">✕</span>&nbsp; Close
+    </button>
+    <img id="lightbox-img" src="" alt="Enlarged architectural view" onclick="event.stopPropagation()">
+    <div class="lightbox-nav" onclick="event.stopPropagation()">
+      <button type="button" class="pill glass-pill lightbox-btn" onclick="stepLightbox(-1)" title="Previous image (Left Arrow)">
+        <span class="arrow-left">◀</span> Prev
+      </button>
+      <button type="button" class="pill glass-pill lightbox-btn" onclick="stepLightbox(1)" title="Next image (Right Arrow)">
+        Next <span class="arrow-right">▶</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ARCHIVIO DATI ESTERNO (Generato automaticamente da VSN Studio) -->
+  <script src="projects-data.js"></script>
+  <script>
+    // =========================================================
+    // 1. CARICAMENTO ARCHIVIO DATI PROGETTI
+    // =========================================================
+    const PROJECTS = Array.isArray(window.VSN_PROJECTS) ? window.VSN_PROJECTS : [];
+
+    // Ordine della griglia Overview: dall'ultimo fascicolo aggiunto (es. 05, 04...) fino a 01
+    function getOverviewProjects() {
+      return [...PROJECTS].sort((a, b) => String(b.num).localeCompare(String(a.num), undefined, { numeric: true }));
+    }
+
+    // =========================================================
+    // 2. STATO ORDINAMENTO TABELLARE & GENERAZIONE DOM
+    // =========================================================
+    const projectMenu = document.getElementById('project-menu');
+    const viewOverview = document.getElementById('view-overview');
+    const overviewGrid = document.getElementById('overview-grid');
+    const overviewIndex = document.getElementById('overview-index');
+    const detailsContainer = document.getElementById('projects-detail-container');
+    const indexPreview = document.getElementById('index-hover-preview');
+    const indexPreviewImg = document.getElementById('index-hover-img');
+
+    let sortField = 'num';
+    let sortAsc = true;
+    let currentProjectId = null;
+
+    function getSortedProjects() {
+      const copy = [...PROJECTS];
+      copy.sort((a, b) => {
+        let valA, valB;
+        if (sortField === 'num') { valA = a.num; valB = b.num; }
+        else if (sortField === 'year') { valA = Number(a.sortYear) || 0; valB = Number(b.sortYear) || 0; }
+        else if (sortField === 'title') { valA = (a.title || '').toLowerCase(); valB = (b.title || '').toLowerCase(); }
+        else if (sortField === 'arch') { valA = (a.menuArchitect || '').toLowerCase(); valB = (b.menuArchitect || '').toLowerCase(); }
+        else if (sortField === 'loc') { valA = (a.menuLocation || '').toLowerCase(); valB = (b.menuLocation || '').toLowerCase(); }
+        if (valA < valB) return sortAsc ? -1 : 1;
+        if (valA > valB) return sortAsc ? 1 : -1;
+        return 0;
+      });
+      return copy;
+    }
+
+    function setSort(field, event) {
+      if (event) event.stopPropagation();
+      if (sortField === field) {
+        sortAsc = !sortAsc;
+      } else {
+        sortField = field;
+        sortAsc = true;
+      }
+      renderProjectMenu();
+      renderArchiveIndex();
+    }
+
+    function sortHeaderHtml(field, label, extraClass = '') {
+      const isCurrent = sortField === field;
+      const arrow = isCurrent ? `<span class="sort-indicator">${sortAsc ? '▲' : '▼'}</span>` : '';
+      const activeCls = isCurrent ? ' active-sort' : '';
+      return `<span class="col-${field} sort-col${activeCls}${extraClass}" role="button" tabindex="0" onclick="setSort('${field}', event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setSort('${field}', event);}">${label}${arrow}</span>`;
+    }
+
+    function renderProjectMenu() {
+      const sorted = getSortedProjects();
+      let menuHtml = `
+        <div class="menu-row menu-header">
+          ${sortHeaderHtml('num', '#')}
+          ${sortHeaderHtml('year', 'YEAR')}
+          ${sortHeaderHtml('title', 'TITLE')}
+          ${sortHeaderHtml('arch', 'ARCHITECT')}
+          ${sortHeaderHtml('loc', 'LOCATION')}
+        </div>
+      `;
+      sorted.forEach(p => {
+        const isCurrent = currentProjectId === p.id;
+        const activeClass = isCurrent ? ' current-project' : '';
+        const dot = isCurrent ? '● ' : '';
+        menuHtml += `
+          <div class="menu-row menu-link${activeClass}" role="menuitem" tabindex="0"
+               onclick="openProject('${p.id}')"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject('${p.id}');}">
+            <span class="col-id">${dot}${p.num}</span>
+            <span class="col-year">${p.menuYear}</span>
+            <span class="col-title">${p.title}</span>
+            <span class="col-arch">${p.menuArchitect}</span>
+            <span class="col-loc">${p.menuLocation}</span>
+          </div>
+        `;
+      });
+      projectMenu.innerHTML = menuHtml;
+    }
+
+    function renderArchiveIndex() {
+      const sorted = getSortedProjects();
+      let indexHtml = `
+        <div class="index-table-row index-table-header">
+          ${sortHeaderHtml('num', '#')}
+          ${sortHeaderHtml('year', 'YEAR')}
+          ${sortHeaderHtml('title', 'TITLE')}
+          ${sortHeaderHtml('arch', 'ARCHITECT')}
+          <span class="index-col-hide-mobile">TYPOLOGY</span>
+          <span class="index-col-hide-mobile">MATERIAL</span>
+          ${sortHeaderHtml('loc', 'LOCATION')}
+        </div>
+      `;
+      sorted.forEach(p => {
+        indexHtml += `
+          <div class="index-table-row index-table-link" role="button" tabindex="0"
+               onmouseenter="showIndexPreview('${p.cover}')"
+               onmouseleave="hideIndexPreview()"
+               onclick="hideIndexPreview(); openProject('${p.id}')"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();hideIndexPreview();openProject('${p.id}');}">
+            <span>${p.num}</span>
+            <span>${p.menuYear}</span>
+            <span>${p.title}</span>
+            <span>${p.menuArchitect}</span>
+            <span class="index-col-hide-mobile">${p.info.typology || ''}</span>
+            <span class="index-col-hide-mobile">${p.info.material || ''}</span>
+            <span>${p.menuLocation}</span>
+          </div>
+        `;
+      });
+      overviewIndex.innerHTML = indexHtml;
+    }
+
+    function showIndexPreview(coverSrc) {
+      indexPreviewImg.src = coverSrc;
+      indexPreview.classList.add('visible');
+    }
+
+    function hideIndexPreview() {
+      indexPreview.classList.remove('visible');
+    }
+
+    function setOverviewMode(mode) {
+      const btnGrid = document.getElementById('btn-view-grid');
+      const btnIndex = document.getElementById('btn-view-index');
+      hideIndexPreview();
+      if (mode === 'index') {
+        btnGrid.classList.remove('active');
+        btnIndex.classList.add('active');
+        overviewGrid.style.display = 'none';
+        overviewIndex.classList.add('active');
+      } else {
+        btnIndex.classList.remove('active');
+        btnGrid.classList.add('active');
+        overviewIndex.classList.remove('active');
+        overviewGrid.style.display = 'grid';
+      }
+    }
+
+    function renderSite() {
+      renderProjectMenu();
+      renderArchiveIndex();
+
+      // 2. Griglia Overview
+      let overviewHtml = '';
+      getOverviewProjects().forEach(p => {
+        overviewHtml += `
+          <div class="project-card" role="button" tabindex="0"
+               onclick="openProject('${p.id}')"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject('${p.id}');}">
+            <img class="card-bg" src="${p.cover}" alt="${p.title}" decoding="async">
+            <div class="hover-pill">
+              <span class="hover-pill-meta">${p.num}</span>
+              <span>${p.title}</span>
+              <span class="hover-pill-meta">(${p.sortYear})</span>
+            </div>
+          </div>
+        `;
+      });
+      overviewGrid.innerHTML = overviewHtml;
+
+      // 3. Sezioni Dettaglio Progetti
+      let detailsHtml = '';
+      PROJECTS.forEach((p, idx) => {
+        let imgIndex = 0;
+        const mediaHtml = (p.media || []).map(m => {
+          const isHoriz = m.layout === 'horizontal' ? ' horizontal' : '';
+          if (m.type === 'video') {
+            return `
+              <div class="project-card${isHoriz} video-card">
+                <video data-src="${m.src}" loop muted playsinline preload="none"></video>
+                <div class="pill glass-pill video-controls" onclick="event.stopPropagation()">
+                  <button type="button" class="v-ctrl" onclick="togglePlayPause(this)" title="Play / Pause">
+                    <svg viewBox="0 0 24 24" width="10" height="10" class="icon-play" style="display:none;"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"></polygon></svg>
+                    <svg viewBox="0 0 24 24" width="10" height="10" class="icon-pause"><rect x="6" y="4" width="4" height="16" fill="currentColor"></rect><rect x="14" y="4" width="4" height="16" fill="currentColor"></rect></svg>
+                  </button>
+                  <button type="button" class="v-ctrl" onclick="toggleMute(this)" title="Mute / Unmute">
+                    <svg viewBox="0 0 24 24" width="10" height="10" class="icon-muted"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" fill="currentColor"></path></svg>
+                    <svg viewBox="0 0 24 24" width="10" height="10" class="icon-unmuted" style="display:none;"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"></path></svg>
+                  </button>
+                  <button type="button" class="v-ctrl" onclick="toggleFS(this)" title="Fullscreen">
+                    <svg viewBox="0 0 24 24" width="10" height="10"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" fill="currentColor"></path></svg>
+                  </button>
+                </div>
+              </div>
+            `;
+          } else {
+            const currentImgIdx = imgIndex++;
+            return `
+              <div class="project-card${isHoriz}" role="button" tabindex="0"
+                   onclick="openLightbox('${p.id}', ${currentImgIdx})"
+                   onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${p.id}', ${currentImgIdx});}">
+                <img class="card-bg" src="${m.src}" alt="${p.title} — Image ${currentImgIdx + 1}" loading="lazy" decoding="async">
+              </div>
+            `;
+          }
+        }).join('');
+
+        const prevProj = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+        const nextProj = PROJECTS[(idx + 1) % PROJECTS.length];
+        const coordsHtml = p.info.coordinates
+          ? (p.info.mapUrl
+              ? `<a class="coord-link" href="${p.info.mapUrl}" target="_blank" rel="noopener noreferrer" title="Open satellite view">${p.info.coordinates} ↗</a>`
+              : p.info.coordinates)
+          : 'N/A';
+
+        detailsHtml += `
+          <section class="project-detail" id="${p.id}" aria-label="${p.title}">
+            <div class="pill glass-pill detail-pill sticky-mobile title-pill" style="grid-area: title;">${p.num} — ${p.title}</div>
+            <button type="button" class="pill glass-pill detail-pill sticky-mobile back-btn" style="grid-area: back;" onclick="closeProject()">
+              <span class="arrow-left">◀</span> Back to Overview
+            </button>
+            <div class="info-box" style="grid-area: info;">
+              <div class="info-section">
+                <div class="info-header">INFORMATION</div>
+                <div class="info-row"><span class="info-label">Archive #:</span><span>${p.num}</span></div>
+                <div class="info-row"><span class="info-label">Client:</span><span>${p.info.client || 'N/A'}</span></div>
+                <div class="info-row"><span class="info-label">Location:</span><span>${p.info.location || 'N/A'}</span></div>
+                <div class="info-row"><span class="info-label">Coords:</span><span>${coordsHtml}</span></div>
+                <div class="info-row"><span class="info-label">Typology:</span><span>${p.info.typology || 'N/A'}</span></div>
+                <div class="info-row"><span class="info-label">Material:</span><span>${p.info.material || 'N/A'}</span></div>
+                <div class="info-row"><span class="info-label">Year:</span><span>${p.info.year || 'N/A'}</span></div>
+                <div class="info-row"><span class="info-label">Scale:</span><span>${p.info.scale || 'N/A'}</span></div>
+                <div class="info-row"><span class="info-label">Status:</span><span>${p.info.status || 'Built'}</span></div>
+              </div>
+              <div class="info-section">
+                <div class="info-header">DESCRIPTION</div>
+                <p class="info-p">${p.description || ''}</p>
+              </div>
+              <div class="info-section">
+                <div class="info-header">CREDITS</div>
+                <div class="info-row"><span class="info-label">Architect:</span><span>${p.architectHtml || p.menuArchitect || ''}</span></div>
+              </div>
+            </div>
+            <div class="detail-images-grid" style="grid-area: images;">
+              ${mediaHtml}
+            </div>
+            <nav class="project-seq-nav" aria-label="Archive sequential navigation">
+              <button type="button" class="pill glass-pill seq-pill" onclick="openProject('${prevProj.id}')">
+                <span class="arrow-left">◀</span>
+                <span class="seq-title"><span class="seq-meta">Prev Archive / ${prevProj.num}</span> ${prevProj.title}</span>
+              </button>
+              <button type="button" class="pill glass-pill seq-pill" onclick="openProject('${nextProj.id}')">
+                <span class="seq-title"><span class="seq-meta">Next Archive / ${nextProj.num}</span> ${nextProj.title}</span>
+                <span class="arrow-right">▶</span>
+              </button>
+            </nav>
+          </section>
+        `;
+      });
+      detailsContainer.innerHTML = detailsHtml;
+    }
+
+    renderSite();
+
+    // =========================================================
+    // 3. GESTIONE MENU A TENDINA & CLICK OUTSIDE
+    // =========================================================
+    const projectBtn = document.getElementById('project-btn');
+    const aboutBtn = document.getElementById('about-btn');
+    const aboutMenu = document.getElementById('about-menu');
+    const globalNav = document.getElementById('global-nav');
+
+    function closeMenus() {
+      projectBtn.classList.remove('active');
+      projectBtn.setAttribute('aria-expanded', 'false');
+      projectMenu.classList.remove('active');
+      aboutBtn.classList.remove('active');
+      aboutBtn.setAttribute('aria-expanded', 'false');
+      aboutMenu.classList.remove('active');
+    }
+
+    projectBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpening = !projectBtn.classList.contains('active');
+      closeMenus();
+      if (isOpening) {
+        projectBtn.classList.add('active');
+        projectBtn.setAttribute('aria-expanded', 'true');
+        projectMenu.classList.add('active');
+      }
+    });
+
+    aboutBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpening = !aboutBtn.classList.contains('active');
+      closeMenus();
+      if (isOpening) {
+        aboutBtn.classList.add('active');
+        aboutBtn.setAttribute('aria-expanded', 'true');
+        aboutMenu.classList.add('active');
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!globalNav.contains(e.target)) {
+        closeMenus();
+      }
+    });
+
+    // =========================================================
+    // 4. NAVIGAZIONE PROGETTI, TRANSIZIONI & URL ROUTING
+    // =========================================================
+    let transitionTimer = null;
+
+    function pauseAllVideos() {
+      document.querySelectorAll('.video-card').forEach(card => {
+        const vid = card.querySelector('video');
+        if (vid && !vid.paused) vid.pause();
+        const iPlay = card.querySelector('.icon-play');
+        const iPause = card.querySelector('.icon-pause');
+        if (iPlay && iPause) {
+          iPlay.style.display = 'block';
+          iPause.style.display = 'none';
+        }
+      });
+    }
+
+    function playProjectVideos(detailEl) {
+      detailEl.querySelectorAll('.video-card').forEach(card => {
+        const vid = card.querySelector('video');
+        if (!vid) return;
+        if (!vid.getAttribute('src') && vid.dataset.src) {
+          vid.setAttribute('src', vid.dataset.src);
+          vid.load();
+        }
+        const iPlay = card.querySelector('.icon-play');
+        const iPause = card.querySelector('.icon-pause');
+        vid.play().then(() => {
+          if (iPlay && iPause) {
+            iPlay.style.display = 'none';
+            iPause.style.display = 'block';
+          }
+        }).catch(() => {
+          if (iPlay && iPause) {
+            iPlay.style.display = 'block';
+            iPause.style.display = 'none';
+          }
+        });
+      });
+    }
+
+    function openProject(projectId, updateHash = true) {
+      const project = PROJECTS.find(p => p.id === projectId || p.slug === projectId);
+      if (!project) return;
+
+      closeMenus();
+      hideIndexPreview();
+
+      if (currentProjectId === project.id && document.body.classList.contains('detail-active')) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (transitionTimer) clearTimeout(transitionTimer);
+      pauseAllVideos();
+
+      currentProjectId = project.id;
+      renderProjectMenu();
+
+      if (updateHash && window.location.hash !== `#${project.slug}`) {
+        history.pushState({ projectId: project.id }, project.title, `#${project.slug}`);
+      }
+      document.title = `VSN | ${project.title}`;
+
+      viewOverview.style.opacity = '0';
+      document.querySelectorAll('.project-detail').forEach(el => {
+        el.style.opacity = '0';
+      });
+
+      transitionTimer = setTimeout(() => {
+        viewOverview.style.display = 'none';
+        document.querySelectorAll('.project-detail').forEach(el => {
+          el.style.display = 'none';
+        });
+
+        const activeDetail = document.getElementById(project.id);
+        if (activeDetail) {
+          activeDetail.style.display = 'grid';
+          document.body.classList.add('detail-active');
+          playProjectVideos(activeDetail);
+        }
+
+        window.scrollTo(0, 0);
+
+        requestAnimationFrame(() => {
+          if (activeDetail) activeDetail.style.opacity = '1';
+        });
+      }, 300);
+    }
+
+    function closeProject(updateHash = true) {
+      closeMenus();
+      hideIndexPreview();
+
+      const isDetailActive = document.body.classList.contains('detail-active');
+      if (!isDetailActive && !currentProjectId) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (transitionTimer) clearTimeout(transitionTimer);
+      pauseAllVideos();
+
+      currentProjectId = null;
+      renderProjectMenu();
+
+      if (updateHash && window.location.hash) {
+        history.pushState(null, 'VSN | Architecture Archive', window.location.pathname + window.location.search);
+      }
+      document.title = 'VSN | Architecture Archive';
+
+      document.querySelectorAll('.project-detail').forEach(detail => {
+        detail.style.opacity = '0';
+      });
+
+      transitionTimer = setTimeout(() => {
+        document.querySelectorAll('.project-detail').forEach(detail => {
+          detail.style.display = 'none';
+        });
+
+        viewOverview.style.display = 'block';
+        document.body.classList.remove('detail-active');
+        window.scrollTo(0, 0);
+
+        requestAnimationFrame(() => {
+          viewOverview.style.opacity = '1';
+        });
+      }, 300);
+    }
+
+    function handleHashNavigation() {
+      const rawHash = window.location.hash.replace(/^#/, '');
+      if (!rawHash) {
+        if (currentProjectId) closeProject(false);
+        return;
+      }
+      const target = PROJECTS.find(p => p.slug === rawHash || p.id === rawHash);
+      if (target) {
+        openProject(target.id, false);
+      }
+    }
+
+    window.addEventListener('popstate', handleHashNavigation);
+    if (window.location.hash) {
+      handleHashNavigation();
+    }
+
+    // =========================================================
+    // 5. LOGICA CUSTOM VIDEO CONTROLS UNIFICATA
+    // =========================================================
+    function togglePlayPause(btn) {
+      const card = btn.closest('.video-card');
+      const vid = card ? card.querySelector('video') : null;
+      if (!vid) return;
+      const iPlay = btn.querySelector('.icon-play');
+      const iPause = btn.querySelector('.icon-pause');
+      if (vid.paused) {
+        vid.play();
+        if (iPlay) iPlay.style.display = 'none';
+        if (iPause) iPause.style.display = 'block';
+      } else {
+        vid.pause();
+        if (iPlay) iPlay.style.display = 'block';
+        if (iPause) iPause.style.display = 'none';
+      }
+    }
+
+    function toggleMute(btn) {
+      const card = btn.closest('.video-card');
+      const vid = card ? card.querySelector('video') : null;
+      if (!vid) return;
+      const iMuted = btn.querySelector('.icon-muted');
+      const iUnmuted = btn.querySelector('.icon-unmuted');
+      vid.muted = !vid.muted;
+      if (vid.muted) {
+        if (iMuted) iMuted.style.display = 'block';
+        if (iUnmuted) iUnmuted.style.display = 'none';
+      } else {
+        if (iMuted) iMuted.style.display = 'none';
+        if (iUnmuted) iUnmuted.style.display = 'block';
+      }
+    }
+
+    function toggleFS(btn) {
+      const card = btn.closest('.video-card');
+      const vid = card ? card.querySelector('video') : null;
+      if (!vid) return;
+      if (vid.requestFullscreen) vid.requestFullscreen();
+      else if (vid.webkitRequestFullscreen) vid.webkitRequestFullscreen();
+      else if (vid.msRequestFullscreen) vid.msRequestFullscreen();
+    }
+
+    // =========================================================
+    // 6. LIGHTBOX 2.0 (GALLERIA, TASTIERA & SWIPE TOUCH)
+    // =========================================================
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+
+    let currentGallery = [];
+    let currentLightboxIndex = 0;
+
+    function updateLightboxSlide() {
+      if (!currentGallery.length) return;
+      const item = currentGallery[currentLightboxIndex];
+      lightboxImg.src = item.src;
+      const cur = String(currentLightboxIndex + 1).padStart(2, '0');
+      const tot = String(currentGallery.length).padStart(2, '0');
+      lightboxCounter.textContent = `${cur} / ${tot}`;
+    }
+
+    function openLightbox(projectId, imgIdx = 0) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project) return;
+      currentGallery = project.media.filter(m => m.type === 'image');
+      currentLightboxIndex = Math.max(0, Math.min(imgIdx, currentGallery.length - 1));
+      updateLightboxSlide();
+      lightbox.classList.add('active');
+    }
+
+    function stepLightbox(dir) {
+      if (!currentGallery.length) return;
+      currentLightboxIndex = (currentLightboxIndex + dir + currentGallery.length) % currentGallery.length;
+      updateLightboxSlide();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      setTimeout(() => {
+        if (!lightbox.classList.contains('active')) {
+          lightboxImg.src = '';
+        }
+      }, 300);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('active')) {
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') stepLightbox(-1);
+        else if (e.key === 'ArrowRight') stepLightbox(1);
+      } else if (e.key === 'Escape') {
+        closeMenus();
+      }
+    });
+
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        stepLightbox(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>

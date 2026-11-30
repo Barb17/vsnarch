@@ -1,0 +1,9 @@
+# Keep VSN Studio management tools private on your local PC (not published on GitHub Pages)
+admin.html
+vsn_studio.py
+Avvia_VSN_Studio.bat
+Pubblica_su_GitHub.bat
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
