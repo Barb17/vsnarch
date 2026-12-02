@@ -58,7 +58,7 @@
         <div class="about-section">
           <h4 class="about-heading">CONTACT</h4>
           <ul class="about-list">
-            <li><a href="mailto:vsn.architecture@gmail.com">Mail</a></li>
+            <li><a href="mailto:vsn.architecture@gmail.com?subject=VSN%20%7C%20Inquiry" onclick="handleEmailClick(event, this)">Mail</a></li>
             <li><a href="https://www.instagram.com/vsn.arch" target="_blank" rel="noopener noreferrer">Instagram</a></li>
           </ul>
         </div>
@@ -101,7 +101,7 @@
         </div>
       </div>
       <div class="footer-small-wrap">
-        <a href="mailto:vsn.architecture@gmail.com" class="pill glass-pill small-pill footer-link">
+        <a href="mailto:vsn.architecture@gmail.com?subject=VSN%20%7C%20Inquiry" class="pill glass-pill small-pill footer-link" onclick="handleEmailClick(event, this)">
           <span class="text-default">Email</span>
           <span class="text-hover">vsn.architecture@gmail.com</span>
           <span class="arrow-right">▶</span>
@@ -699,6 +699,55 @@
         stepLightbox(diff < 0 ? 1 : -1);
       }
     }, { passive: true });
+
+    // =========================================================
+    // 7. GESTIONE INTELLIGENTE EMAIL (CLICK-TO-COPY DESKTOP + MAILTO MOBILE)
+    // =========================================================
+    function handleEmailClick(event, el) {
+      const email = 'vsn.architecture@gmail.com';
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.matchMedia('(pointer: coarse)').matches;
+
+      // Su PC impediamo l'apertura di Outlook/Posta vuota; su smartphone lasciamo aprire l'app Mail nativa
+      if (!isMobile) {
+        event.preventDefault();
+      }
+
+      // Copia comunque sempre negli appunti
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = email;
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(tmp);
+      }
+
+      // Feedback visivo minimale coerente con le pillole VSN
+      const textDef = el.querySelector('.text-default');
+      const textHov = el.querySelector('.text-hover');
+      clearTimeout(el._copyTimer);
+
+      if (textDef && textHov) {
+        if (!el._origDef) el._origDef = textDef.textContent;
+        if (!el._origHov) el._origHov = textHov.textContent;
+        textDef.textContent = 'Copied ✓';
+        textHov.textContent = 'Copied — ' + email + ' ✓';
+        el._copyTimer = setTimeout(() => {
+          textDef.textContent = el._origDef;
+          textHov.textContent = el._origHov;
+        }, 2200);
+      } else {
+        if (!el._origText) el._origText = el.textContent;
+        el.textContent = 'Copied (' + email + ') ✓';
+        el._copyTimer = setTimeout(() => {
+          el.textContent = el._origText;
+        }, 2200);
+      }
+    }
   </script>
 </body>
 </html>
