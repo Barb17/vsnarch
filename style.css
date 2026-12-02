@@ -8,6 +8,7 @@ html, body {
 }
 ::-webkit-scrollbar { display: none; width: 0px; background: transparent; }
 body { padding: 16px; }
+body.lightbox-open { overflow: hidden; touch-action: none; }
 
 .pill, .toggle-btn, .project-card, .footer-link {
   -webkit-tap-highlight-color: transparent; outline: none;
@@ -89,6 +90,7 @@ button.glass-pill {
   position: absolute; top: calc(100% + 10px); left: 0; width: 100%; 
   background: rgba(247, 247, 247, 0.70); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
   border-radius: 24px; padding: 16px 20px;
+  max-height: 70vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
   opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s ease;
 }
 .dropdown-menu.active { opacity: 1; visibility: visible; transform: translateY(0); }
@@ -159,8 +161,10 @@ button.glass-pill {
   background-size: cover; background-position: center;
   object-fit: cover; object-position: center;
   display: block;
-  transition: transform 0.5s ease;
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 0.35s ease;
 }
+.card-bg.loaded { opacity: 1; }
 .hover-pill {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
   background: rgba(247, 247, 247, 0.80); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
@@ -333,7 +337,7 @@ button.glass-pill {
   .sticky-area { margin-top: 10px; }
   .small-pills-container { width: 100%; margin-left: 0; }
   .menu-row { grid-template-columns: 24px 38px 1.8fr 1.4fr 1fr; gap: 8px; }
-  .dropdown-menu { padding: 16px 12px; }
+  .dropdown-menu { padding: 16px 12px; max-height: 65vh; }
   #view-overview { margin-top: 25vh; }
   .project-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .project-card { border-radius: 30px; }
@@ -440,4 +444,12 @@ button.glass-pill {
   object-fit: contain;
   border-radius: 0;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  cursor: zoom-in;
+  transform-origin: 50% 50%;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  touch-action: none;
+}
+#lightbox-img.zoomed {
+  cursor: zoom-out;
+  transform: scale(2);
 }

@@ -10,6 +10,13 @@
   <meta property="og:description" content="Visual digital archive of significant built works. Documentary record of architecture as constructed artifact.">
   <meta property="og:url" content="https://vsnarch.com/">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://vsnarch.com/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VSN | Architecture Archive">
+  <meta name="twitter:description" content="Visual digital archive of significant built works. Documentary record of architecture as constructed artifact.">
+  <meta name="twitter:image" content="https://vsnarch.com/og-cover.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
@@ -296,7 +303,7 @@
           <div class="project-card" role="button" tabindex="0"
                onclick="openProject('${p.id}')"
                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject('${p.id}');}">
-            <img class="card-bg" src="${p.cover}" alt="${p.title}" decoding="async">
+            <img class="card-bg" src="${p.cover}" alt="${p.title}" decoding="async" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded')">
             <div class="hover-pill">${p.title}</div>
           </div>
         `;
@@ -334,7 +341,7 @@
               <div class="project-card${isHoriz}" role="button" tabindex="0"
                    onclick="openLightbox('${p.id}', ${currentImgIdx})"
                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${p.id}', ${currentImgIdx});}">
-                <img class="card-bg" src="${m.src}" alt="${p.title} — Image ${currentImgIdx + 1}" loading="lazy" decoding="async">
+                <img class="card-bg" src="${m.src}" alt="${p.title} — Image ${currentImgIdx + 1}" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded')">
               </div>
             `;
           }
@@ -393,6 +400,11 @@
         `;
       });
       detailsContainer.innerHTML = detailsHtml;
+
+      // Assicura visibilità immediata per immagini già in cache
+      document.querySelectorAll('img.card-bg').forEach(img => {
+        if (img.complete) img.classList.add('loaded');
+      });
     }
 
     renderSite();
@@ -636,7 +648,7 @@
     }
 
     // =========================================================
-    // 6. LIGHTBOX 2.0 (GALLERIA, TASTIERA & SWIPE TOUCH)
+    // 6. LIGHTBOX 2.0 (GALLERIA, ZOOM 2X DESKTOP/MOBILE, TASTIERA & SWIPE)
     // =========================================================
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
@@ -644,9 +656,21 @@
 
     let currentGallery = [];
     let currentLightboxIndex = 0;
+    let isLightboxZoomed = false;
+    let zoomOriginX = 50;
+    let zoomOriginY = 50;
+
+    function resetLightboxZoom() {
+      isLightboxZoomed = false;
+      zoomOriginX = 50;
+      zoomOriginY = 50;
+      lightboxImg.classList.remove('zoomed');
+      lightboxImg.style.transformOrigin = '50% 50%';
+    }
 
     function updateLightboxSlide() {
       if (!currentGallery.length) return;
+      resetLightboxZoom();
       const item = currentGallery[currentLightboxIndex];
       lightboxImg.src = item.src;
       const cur = String(currentLightboxIndex + 1).padStart(2, '0');
@@ -660,6 +684,7 @@
       currentGallery = project.media.filter(m => m.type === 'image');
       currentLightboxIndex = Math.max(0, Math.min(imgIdx, currentGallery.length - 1));
       updateLightboxSlide();
+      document.body.classList.add('lightbox-open');
       lightbox.classList.add('active');
     }
 
@@ -670,13 +695,45 @@
     }
 
     function closeLightbox() {
+      resetLightboxZoom();
       lightbox.classList.remove('active');
+      document.body.classList.remove('lightbox-open');
       setTimeout(() => {
         if (!lightbox.classList.contains('active')) {
           lightboxImg.src = '';
         }
       }, 300);
     }
+
+    // Zoom 2x al click (Desktop & Mobile) + Pan fluido col cursore (Desktop)
+    let suppressZoomClick = false;
+    lightboxImg.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (suppressZoomClick) {
+        suppressZoomClick = false;
+        return;
+      }
+      if (!isLightboxZoomed) {
+        const rect = lightboxImg.getBoundingClientRect();
+        zoomOriginX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        zoomOriginY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        lightboxImg.style.transformOrigin = `${zoomOriginX}% ${zoomOriginY}%`;
+        lightboxImg.classList.add('zoomed');
+        isLightboxZoomed = true;
+      } else {
+        resetLightboxZoom();
+      }
+    });
+
+    lightboxImg.addEventListener('mousemove', (e) => {
+      if (!isLightboxZoomed) return;
+      const rect = lightboxImg.getBoundingClientRect();
+      const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+      zoomOriginX = xPct;
+      zoomOriginY = yPct;
+      lightboxImg.style.transformOrigin = `${xPct}% ${yPct}%`;
+    });
 
     document.addEventListener('keydown', (e) => {
       if (lightbox.classList.contains('active')) {
@@ -688,13 +745,37 @@
       }
     });
 
+    // Touch su Mobile: Pan quando in Zoom 2x, Swipe Prev/Next quando non in Zoom
     let touchStartX = 0;
+    let touchStartY = 0;
+    let touchMoved = false;
+
     lightbox.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchMoved = false;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchmove', (e) => {
+      if (!isLightboxZoomed || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - touchStartX;
+      const dy = e.touches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+        touchMoved = true;
+        suppressZoomClick = true;
+      }
+      const rect = lightboxImg.getBoundingClientRect();
+      zoomOriginX = Math.max(0, Math.min(100, zoomOriginX - (dx / rect.width) * 140));
+      zoomOriginY = Math.max(0, Math.min(100, zoomOriginY - (dy / rect.height) * 140));
+      lightboxImg.style.transformOrigin = `${zoomOriginX}% ${zoomOriginY}%`;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
     }, { passive: true });
 
     lightbox.addEventListener('touchend', (e) => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (isLightboxZoomed) return; // Non cambiare foto con swipe mentre stai ispezionando lo zoom
+      const diff = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(diff) > 45) {
         stepLightbox(diff < 0 ? 1 : -1);
       }

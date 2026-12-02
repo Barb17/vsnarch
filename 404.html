@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VSN | 404 — Entry Not Found</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;400;700&display=swap" rel="stylesheet">
+  <script src="/projects-data.js"></script>
+  <script>
+    // Smart redirect: if user typed vsnarch.com/roden-crater (missing #), jump directly to /#roden-crater
+    (function () {
+      var seg = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+      if (!seg) return;
+      var projs = Array.isArray(window.VSN_PROJECTS) ? window.VSN_PROJECTS : [];
+      var match = projs.find(function (p) {
+        return (p.slug && p.slug.toLowerCase() === seg) || (p.id && p.id.toLowerCase() === seg);
+      });
+      if (match) {
+        window.location.replace('/#' + match.slug);
+      }
+    })();
+  </script>
+  <style>
+    .not-found-wrap {
+      margin-top: 26vh;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .not-found-back {
+      text-decoration: none;
+      color: inherit;
+      width: fit-content;
+      gap: 8px;
+    }
+    @media (max-width: 768px) {
+      .not-found-wrap {
+        margin-top: 20vh;
+        max-width: 100%;
+      }
+      .not-found-back {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a href="/" class="pill glass-pill large-pill" style="text-decoration:none;color:inherit;" title="Back to Overview">
+      <span class="vsn-logo">
+        <svg class="vsn-star" viewBox="18 18 114 114" aria-hidden="true">
+          <path d="M 75,18 C 75,58 92,75 132,75 C 92,75 75,92 75,132 C 75,92 58,75 18,75 C 58,75 75,58 75,18 Z" fill="currentColor"/>
+        </svg>
+        <span>VSN</span>
+      </span>
+      <span class="vsn-desc">Visual archive of architecture</span>
+    </a>
+  </header>
+
+  <main class="not-found-wrap">
+    <div class="info-box" style="position:static;">
+      <div class="info-section">
+        <div class="info-header">ERROR 404</div>
+        <p class="info-p">Archive entry not found. The requested dossier does not exist or has been moved.</p>
+      </div>
+    </div>
+    <a href="/" class="pill glass-pill back-btn not-found-back">
+      <span class="arrow-left">◀</span> Back to Overview
+    </a>
+  </main>
+</body>
+</html>
