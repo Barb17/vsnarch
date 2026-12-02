@@ -583,5 +583,106 @@
         "layout": "horizontal"
       }
     ]
+  },
+  {
+    "id": "project-6",
+    "slug": "casa-saldarini",
+    "num": "06",
+    "sortYear": 1962,
+    "menuYear": "1962",
+    "title": "Casa Saldarini",
+    "menuArchitect": "Vittorio Giorgini",
+    "menuLocation": "Piombino, IT",
+    "cover": "images/Casa Saldarini/CasaSaldarini3.webp",
+    "info": {
+      "client": "Salvatore Saldarini",
+      "location": "Piombino, IT",
+      "coordinates": "43°00'05\"N 10°31'02\"E",
+      "mapUrl": "https://www.google.com/maps?q=43.001497,10.517222&t=k&z=18",
+      "typology": "Residential Architecture",
+      "material": "Isoelastic Wire Mesh & Concrete Membrane",
+      "year": "1962",
+      "scale": "",
+      "status": "Built"
+    },
+    "description": "The Casa Saldarini, popularly known as Il Dinosauro or La Balena, is a residential building located in Baratti, within the municipality of Piombino (LI). The villa was built around 1962 and designed by the Florentine Vittorio Giorgini, in the lot adjacent to the Hexagon House owned by the same architect.",
+    "architectHtml": "Vittorio Giorgini",
+    "media": [
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini3.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini2.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini4.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini5.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini6.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini7.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini8.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini9.webp",
+        "layout": "vertical"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini10.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini11.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini12.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini13.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini14.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini15.webp",
+        "layout": "horizontal"
+      },
+      {
+        "type": "image",
+        "src": "images/Casa Saldarini/CasaSaldarini16.webp",
+        "layout": "horizontal"
+      }
+    ]
   }
 ]
