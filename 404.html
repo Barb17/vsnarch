@@ -7,12 +7,9 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="alternate icon" type="image/png" href="/favicon.png">
   <link rel="stylesheet" href="/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;400;700&display=swap" rel="stylesheet">
   <script src="/projects-data.js"></script>
   <script>
-    // Smart redirect: if user typed vsnarch.com/roden-crater (missing #), jump directly to /#roden-crater
+    // Smart redirect: if user typed vsnarch.com/roden-crater (missing /p/), jump directly to /p/roden-crater/
     (function () {
       var seg = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
       if (!seg) return;
@@ -21,7 +18,7 @@
         return (p.slug && p.slug.toLowerCase() === seg) || (p.id && p.id.toLowerCase() === seg);
       });
       if (match) {
-        window.location.replace('/#' + match.slug);
+        window.location.replace('/p/' + match.slug + '/');
       }
     })();
   </script>
